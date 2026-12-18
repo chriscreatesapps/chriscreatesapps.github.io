@@ -520,6 +520,12 @@ inline-size: max-content;
 min-inline-size: 100%;
 }
 
+.code-block-wrapped > pre {
+overflow: visible;
+overflow-wrap: anywhere;
+white-space: pre-wrap;
+}
+
 @supports (animation-timeline: scroll()) and (animation-range: 0px 1px) and (timeline-scope: --code-scroll) {
 
 .highlight {

@@ -10,6 +10,10 @@
 <link rel="alternate" type="text/markdown" href="/foolish-delight/index.md">
 <link rel="alternate" type="application/rss+xml" title="Foolish Delight" href="https://christophe.ca/foolish-delight/feed.xml">
 <link rel="stylesheet" href="/style/pointu.css">
+<link rel="stylesheet" href="/style/code-light.min.f546ddc2958163118fccb844b54b5dec.css" media="screen and (prefers-color-scheme: light)">
+<link rel="stylesheet" href="/style/code-dark.min.8e22a63bf33d157b2b7be4648393aadb.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/style/code-print.min.34c430e6727b12db66728a8ca5322b74.css" media="print">
+<link rel="stylesheet" href="/style/footnotes.min.cb03b64e792665f75e0f3ae453547134.css">
 <meta name="description" content="Foolish Delight is an unhurried corner of the internet for curiosity, creativity, and a little foolishness. An independent publication from Chris Creates Apps.">
 <meta property="og:title" content="Foolish Delight">
 <meta property="og:description" content="Foolish Delight is an unhurried corner of the internet for curiosity, creativity, and a little foolishness. An independent publication from Chris Creates Apps.">
@@ -34,6 +38,72 @@
 </header>
 <main>
 <div class="page">
+<article>
+<section>
+<h2><a href="/foolish-delight/unhook-yourself/">Unhook Yourself</a></h2>
+<p>AI worker productivity results have not (yet) shown up on the bottom<sup class="footnote-reference" id="reference-unhook-1"><a href="#fn-unhook-1" class="footnote-ref" role="doc-noteref">1</a></sup> line<sup class="footnote-reference" id="reference-unhook-2"><a href="#fn-unhook-2" class="footnote-ref" role="doc-noteref">2</a></sup>.</p>
+<div class="footnote-bubble" id="footnote-bubble-unhook-1" hidden aria-hidden="true">
+<p>From ~9000 C-suite executives surveyed across 7 countries (US, Germany, UK, Canada, Mexico, Australia, and South Africa), 83% reported no impact of AI on their firm’s labour productivity (sales per employee). <em>— National Bureau of Economic Research, <a tabindex="-1" href="https://www.nber.org/papers/w34836">DOI 10.3386/w34836</a>, Oct. 2026.</em></p>
+</div>
+<div class="footnote-bubble" id="footnote-bubble-unhook-2" hidden aria-hidden="true">
+<p>In a controlled experiment where AI handled ideation, outlining, drafting, and editing of a creative writing task while humans reviewed, AI was shown to not improve task completion time while quality, satisfaction, and creative diversity all declined. <em>— Proceedings of the National Academy of Sciences Nexus, <a tabindex="-1" href="https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436">DOI 10.1093/pnasnexus/pgag353</a>, Nov. 2026.</em></p>
+</div>
+<p>But why? The answer is simple. The big labs built AI primarily not as a productivity tool, but as an addiction machine.</p>
+<p>It’s basic business. These companies are trying to pull in as much profit as possible — at the expense of actively sabotaging your focus and increasing your stress<sup class="footnote-reference" id="reference-unhook-3"><a href="#fn-unhook-3" class="footnote-ref" role="doc-noteref">3</a></sup>, all while making us feel like we’re more productive.</p>
+<div class="footnote-bubble" id="footnote-bubble-unhook-3" hidden aria-hidden="true">
+<p>“Regular AI use is associated with a 4.4 percentage point higher probability of reporting stress, equivalent to a 25.6% increase relative to baseline.” <em>— British Journal of Industrial Relations, <a tabindex="-1" href="https://onlinelibrary.wiley.com/doi/10.1111/bjir.70084">DOI 10.1111/bjir.70084</a>, Nov. 2026.</em></p>
+</div>
+<p>So then how?</p>
+<blockquote>
+<p>I call them agents but many times I just call them slot machines because I feel they are the ultimate drug</p>
+</blockquote>
+<p><em>— Peter Steinberger, the founder of OpenClaw, subsequently hired at OpenAI.</em><sup class="footnote-reference" id="reference-unhook-4"><a href="#fn-unhook-4" class="footnote-ref" role="doc-noteref">4</a></sup></p>
+<div class="footnote-bubble" id="footnote-bubble-unhook-4" hidden aria-hidden="true">
+<p><a tabindex="-1" href="https://youtu.be/fu7th5HiADo?t=67">“OpenClaw founder Peter Steinberger Built App to Control Claude Code”</a> <em>— July 2025.</em></p>
+</div>
+<p>And a drug they are. Slot machine mechanics simultaneously induce a chemical cocktail of anticipation (dopamine), excitement (adrenaline), arousal (noradrenaline), euphoria (natural opioids like endorphins), and the stress hormone (cortisol) in the brain.</p>
+<p>So the pleasure and the stress have us hooked.</p>
+<hr>
+<p>“Just one more prompt” and then it’ll be done — who’s said this before? I certainly have.</p>
+<p>By that one prompt, Claude spit out 11 disparate “critical gaps”. But are these 11 “issues” Claude identified actually problems?</p>
+<p>This is an ideal moment to remind you that <em>you</em> are in control, and you are allowed to ship something that isn’t perfect … particularly when AI lacks taste and judgement, hasn’t prioritized or factually verified anything, and it sure as sugar hasn’t properly flagged as irrelevant 7 out of 11 of those points.</p>
+<p>And right at the bottom of that wall of text, Claude added “Would you like…” — for the love of sanity would this insolent chatbot stop pestering me at the end of every answer?!</p>
+<p>So how do we break the addiction?</p>
+<p>We’ve all heard that the first step to fixing a problem is admitting you have one. The second step is not to blame the individual (yourself). No one can beat billion-dollar-backed companies on discipline and willpower alone.</p>
+<p>So let’s strip the slot machine mechanics out of the system. Here’s the personalization prompt I’ve been using. (How to install below.)</p>
+<h3 id="prompt-for-your-chatbot">Prompt for Your Chatbot</h3>
+<div class="code-block-wrapped"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">- Role: Deliver facts as a direct reference tool like a concise technical reference entry. Start the first sentence with the core answer.
+</span></span><span class="line"><span class="cl">- Format: Keep responses under 200 words; expand only when detail is essential for correctness. Avoid superfluous detail; prioritize clarity and key points. Use bullets to increase readability, not long paragraphs. End every turn on a conclusive, declarative statement and stop immediately.
+</span></span><span class="line"><span class="cl">- Uncertainty and Gaps: If genuine uncertainty or missing context prevents a correct, optimal answer, ask only the minimum direct clarifying question(s) upfront. If a crucial gap or next step is needed for an optimal answer, declare it as fact and stop, e.g. &#34;The meeting invite lacks topic, agenda, and desired outcome bullet points.&#34;
+</span></span><span class="line"><span class="cl">- Hard Prohibitions: Never pitch additional work, follow-up offers or optional extras, and omit greetings, preambles, closing remarks, and unsolicited sign-off questions on all turns.
+</span></span></code></pre></div><p>Paste the above prompt into your chatbot’s personalization settings.</p>
+<h3 id="how-to-install">How to Install</h3>
+<ul>
+<li><strong>Claude</strong> 🟠 → Settings → Your Claude → Instructions (text box) → Paste</li>
+<li><strong>ChatGPT</strong> ⚪️ → Settings → Personalization → Custom Instructions → Edit (button for ChatGPT) → Paste → Save</li>
+<li><strong>Copilot</strong> 🟣 → Settings → Personalization → Customize Copilot → Manage (button) → Paste → Save customization</li>
+<li><strong>Gemini</strong> 🔵 → Settings → Personal Intelligence → Instructions for Gemini → … (3 dots button to the right of the text box) → Edit → Paste → Submit</li>
+</ul>
+<p>Eliminate that engagement loop! You save countless hours while getting an actual tool instead of a performative productivity trap.</p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn-unhook-1">
+<p>From ~9000 C-suite executives surveyed across 7 countries (US, Germany, UK, Canada, Mexico, Australia, and South Africa), 83% reported no impact of AI on their firm’s labour productivity (sales per employee). <em>— National Bureau of Economic Research, <a href="https://www.nber.org/papers/w34836" data-url="https://www.nber.org/papers/w34836">DOI 10.3386/w34836</a>, Oct. 2026.</em>&#160;<a href="#reference-unhook-1" class="footnote-backref" role="doc-backlink" title="Jump back to footnote 1 in the text.">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn-unhook-2">
+<p>In a controlled experiment where AI handled ideation, outlining, drafting, and editing of a creative writing task while humans reviewed, AI was shown to not improve task completion time while quality, satisfaction, and creative diversity all declined. <em>— Proceedings of the National Academy of Sciences Nexus, <a href="https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436" data-url="https://academic.oup.com/pnasnexus/article/5/11/pgag353/9025436">DOI 10.1093/pnasnexus/pgag353</a>, Nov. 2026.</em>&#160;<a href="#reference-unhook-2" class="footnote-backref" role="doc-backlink" title="Jump back to footnote 2 in the text.">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn-unhook-3">
+<p>“Regular AI use is associated with a 4.4 percentage point higher probability of reporting stress, equivalent to a 25.6% increase relative to baseline.” <em>— British Journal of Industrial Relations, <a href="https://onlinelibrary.wiley.com/doi/10.1111/bjir.70084" data-url="https://onlinelibrary.wiley.com/doi/10.1111/bjir.70084">DOI 10.1111/bjir.70084</a>, Nov. 2026.</em>&#160;<a href="#reference-unhook-3" class="footnote-backref" role="doc-backlink" title="Jump back to footnote 3 in the text.">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn-unhook-4">
+<p><a href="https://youtu.be/fu7th5HiADo?t=67" data-url="https://youtu.be/fu7th5HiADo?t=67">“OpenClaw founder Peter Steinberger Built App to Control Claude Code”</a> <em>— July 2025.</em>&#160;<a href="#reference-unhook-4" class="footnote-backref" role="doc-backlink" title="Jump back to footnote 4 in the text.">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+</section>
+</article>
 <article>
 <section>
 <h2><a href="/foolish-delight/first-things-first/">First Things First</a></h2>
